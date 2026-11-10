@@ -1,0 +1,69 @@
+body {
+    background: #000;
+}
+
+.custom-layout-root {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+    background-color: #0c0805;
+    overflow: hidden;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 8px;
+}
+
+.custom-layout-root.is-maximized {
+    border: none;
+    border-radius: 0;
+}
+
+.custom-drag-region {
+    background: #f00;
+    width: 100%;
+    height: 30px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+}
+
+.main-pane {
+    display: flex;
+    flex-direction: row;
+    height: calc(100% - 30px);
+}
+
+.left {
+    width: 250px;
+    height: 100%;
+    background-color: blue;
+}
+
+.right {
+    flex: 1;
+    height: 100%;
+    background-color: green;
+}
+
+.instance-item {
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+    background: #fff;
+    margin: 5px;
+}
+
+.launcher-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.player-info {
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+}
