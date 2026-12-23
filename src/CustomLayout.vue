@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {inject, computed} from "vue";
-import {LauncherUtils, TauriUtils, type LauncherContext} from "@lase-launcher/layout-utils";
+import {LauncherUtils, TauriUtils, PluginSlot, type LauncherContext} from "@lase-launcher/layout-utils";
 import './style.css';
 
 const props = defineProps<{
@@ -35,6 +35,9 @@ const playButtonText = computed(() => {
         <button @click="tauriUtils.closeWindow()">X</button>
       </div>
     </div>
+
+    <!-- Slot pour les bandeaux de plugins au sommet du layout -->
+    <PluginSlot name="layout:top" />
 
     <div class="main-pane">
       <div class="left">
@@ -90,6 +93,8 @@ const playButtonText = computed(() => {
         <span style="color: white;" @click="launcherUtils.activeTab = 'account'">{{
             launcherUtils.getCurrentPlayerProfile()?.name || "Non connecté"
           }}</span>
+
+        <PluginSlot name="custom-layout:sidebar" />
       </div>
 
       <div class="right">
@@ -140,6 +145,8 @@ const playButtonText = computed(() => {
           >
             <span>Dossier</span>
           </button>
+
+          <PluginSlot name="instance:actions" :slot-props="{ selectedInstance: launcherUtils.getSelectedInstance() }" />
         </main>
 
         <main v-else-if="launcherUtils.activeTab === 'settings'" class="custom-stage-full">
@@ -194,5 +201,8 @@ const playButtonText = computed(() => {
         @close="launcher.updater.showUpdateModal.value = false"
         @apply-update="launcher.updater.handleApplyUpdate"
     />
+
+    <!-- Slot de bas de page pour les plugins -->
+    <PluginSlot name="layout:bottom" />
   </div>
 </template>
